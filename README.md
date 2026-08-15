@@ -51,4 +51,7 @@ Crear carpeta pública en Google Drive con las imágenes de producto y usar el e
 (Agregar capturas)
 
 ## URL de implementación
-(Despliegue local)
+(Despliegue local) — ejecutar `cd backend && npm start` y abrir http://localhost:3000
+
+## Repositorio
+https://github.com/danieldeleonfranco7-spec/marketplace-mexico

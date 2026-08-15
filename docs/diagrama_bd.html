@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Diagrama BD — MercadoMX</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f6f8; margin: 24px; }
+  h1 { color: #0a5c36; font-size: 22px; margin-bottom: 4px; }
+  p.sub { color: #556; font-size: 13px; margin-top: 0; }
+  .layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .tabla { background: #fff; border: 2px solid #0a5c36; border-radius: 8px; width: 235px;
+           box-shadow: 0 2px 6px rgba(0,0,0,.08); overflow: hidden; }
+  .tabla h3 { background: #0a5c36; color: #fff; margin: 0; padding: 8px 12px; font-size: 14px; }
+  .tabla table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tabla td { padding: 4px 10px; border-top: 1px solid #eee; }
+  .pk { color: #0a5c36; font-weight: 700; }
+  .fk { color: #c0392b; }
+  .badge { font-size: 10px; color: #999; }
+</style>
+</head>
+<body>
+  <h1>MercadoMX — Diagrama de base de datos</h1>
+  <p class="sub">PostgreSQL · 7 tablas · Marketplace para Mexico</p>
+  <div class="layout">
+
+    <div class="tabla">
+      <h3>roles</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">smallserial</td></tr>
+        <tr><td>nombre</td><td class="badge">varchar UNIQUE</td></tr>
+      </table>
+    </div>
+
+    <div class="tabla">
+      <h3>usuarios</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">serial</td></tr>
+        <tr><td>nombre_completo</td><td class="badge">varchar</td></tr>
+        <tr><td>correo</td><td class="badge">varchar UNIQUE</td></tr>
+        <tr><td>telefono</td><td class="badge">varchar</td></tr>
+        <tr><td>contrasena_hash</td><td class="badge">bcrypt</td></tr>
+        <tr><td class="fk">FK rol_id → roles</td><td class="badge">smallint</td></tr>
+        <tr><td>activo</td><td class="badge">bool</td></tr>
+        <tr><td>registrado_en</td><td class="badge">timestamp</td></tr>
+      </table>
+    </div>
+
+    <div class="tabla">
+      <h3>categorias</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">smallserial</td></tr>
+        <tr><td>nombre_cat</td><td class="badge">varchar UNIQUE</td></tr>
+        <tr><td>descripcion</td><td class="badge">varchar</td></tr>
+      </table>
+    </div>
+
+    <div class="tabla">
+      <h3>productos</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">serial</td></tr>
+        <tr><td class="fk">FK categoria_id → categorias</td><td class="badge">smallint</td></tr>
+        <tr><td class="fk">FK vendedor_id → usuarios</td><td class="badge">int</td></tr>
+        <tr><td>nombre</td><td class="badge">varchar</td></tr>
+        <tr><td>descripcion</td><td class="badge">text</td></tr>
+        <tr><td>precio_mxn</td><td class="badge">numeric CHECK&gt;0</td></tr>
+        <tr><td>stock</td><td class="badge">int CHECK&gt;=0</td></tr>
+        <tr><td>imagen_url</td><td class="badge">text (Google Drive)</td></tr>
+        <tr><td>activo</td><td class="badge">bool</td></tr>
+        <tr><td>registrado_en</td><td class="badge">timestamp</td></tr>
+      </table>
+    </div>
+
+    <div class="tabla">
+      <h3>direcciones</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">serial</td></tr>
+        <tr><td class="fk">FK usuario_id → usuarios</td><td class="badge">int</td></tr>
+        <tr><td>nombre, calle, numero</td><td class="badge">varchar</td></tr>
+        <tr><td>colonia, municipio</td><td class="badge">varchar</td></tr>
+        <tr><td>codigo_postal</td><td class="badge">varchar(5) CHECK</td></tr>
+        <tr><td>estado</td><td class="badge">varchar</td></tr>
+        <tr><td>pais</td><td class="badge">default 'Mexico'</td></tr>
+      </table>
+    </div>
+
+    <div class="tabla">
+      <h3>pedidos</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">serial</td></tr>
+        <tr><td>numero_pedido</td><td class="badge">varchar UNIQUE</td></tr>
+        <tr><td class="fk">FK usuario_id → usuarios</td><td class="badge">int</td></tr>
+        <tr><td class="fk">FK direccion_id → direcciones</td><td class="badge">int</td></tr>
+        <tr><td>fecha</td><td class="badge">timestamp</td></tr>
+        <tr><td>total_mxn</td><td class="badge">numeric</td></tr>
+        <tr><td>estado</td><td class="badge">CHECK 6 estados</td></tr>
+      </table>
+    </div>
+
+    <div class="tabla">
+      <h3>detalle_pedido</h3>
+      <table>
+        <tr><td class="pk">PK id</td><td class="badge">serial</td></tr>
+        <tr><td class="fk">FK pedido_id → pedidos</td><td class="badge">int CASCADE</td></tr>
+        <tr><td class="fk">FK producto_id → productos</td><td class="badge">int</td></tr>
+        <tr><td>cantidad</td><td class="badge">int CHECK&gt;0</td></tr>
+        <tr><td>precio_unitario</td><td class="badge">numeric</td></tr>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
