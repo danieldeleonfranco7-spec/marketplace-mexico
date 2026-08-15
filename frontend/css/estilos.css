@@ -1,0 +1,41 @@
+/* Estilos de identidad visual de MercadoMX */
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #f5f6f8;
+  color: #1c2733;
+}
+
+.mm-navbar { background: linear-gradient(90deg, #0a5c36 0%, #0e7a46 100%); }
+.mm-logo {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 8px;
+  background: #f4a400; color: #0a5c36;
+  font-weight: 800; font-size: 1.1rem;
+}
+.text-muted-light { color: rgba(255,255,255,.75); }
+
+/* Banner hero */
+.mm-hero {
+  background: linear-gradient(135deg, #0a5c36, #128a54);
+  color: #fff;
+  border-radius: 14px;
+}
+.mm-hero h1 { font-weight: 800; }
+
+/* Tarjetas de producto */
+.mm-card { transition: transform .15s, box-shadow .15s; cursor: pointer; }
+.mm-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
+.mm-card img { height: 180px; object-fit: cover; background: #fff; }
+.mm-precio { color: #0a5c36; font-weight: 800; font-size: 1.15rem; }
+
+/* Badge categoria */
+.badge-cat { background: #e8f4ee; color: #0a5c36; font-weight: 600; }
+
+/* Tablas admin */
+.table th { background: #0a5c36; color: #fff; }
+
+.mm-footer { background: #1c2733; color: #cfd8e0; }
+.mm-footer strong { color: #f4a400; }
+
+.stock-bajo { color: #c0392b; font-weight: 600; }
+.estado-badge { min-width: 90px; text-align: center; }

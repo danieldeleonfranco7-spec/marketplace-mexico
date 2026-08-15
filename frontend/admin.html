@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de administracion — MercadoMX</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container my-4">
+    <h2 class="mb-4">Panel de administracion</h2>
+
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item"><button class="nav-link active" data-tab="productos">Productos</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="pedidos">Pedidos</button></li>
+    </ul>
+
+    <!-- Tab productos -->
+    <section id="tab-productos">
+      <div class="d-flex justify-content-between mb-3">
+        <h5>Catalogo</h5>
+        <button class="btn btn-success" onclick="abrirFormProducto()">+ Nuevo producto</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead><tr><th>ID</th><th>Nombre</th><th>Categoria</th><th>Precio</th><th>Stock</th><th>Activo</th><th>Acciones</th></tr></thead>
+          <tbody id="tabla-productos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab pedidos -->
+    <section id="tab-pedidos" class="d-none">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle">
+          <thead><tr><th>#</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="tabla-pedidos"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal formulario producto -->
+  <div class="modal fade" id="modalProducto" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="form-producto" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title" id="titulo-producto">Nuevo producto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input id="p-nombre" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Categoria</label>
+              <select id="p-categoria" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Descripcion</label>
+              <textarea id="p-descripcion" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="row g-3">
+              <div class="col-6">
+                <label class="form-label">Precio (MXN)</label>
+                <input id="p-precio" type="number" step="0.01" min="0.01" class="form-control" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label">Stock</label>
+                <input id="p-stock" type="number" min="0" class="form-control" required>
+              </div>
+            </div>
+            <div class="mb-3 mt-3">
+              <label class="form-label">URL de imagen (Google Drive)</label>
+              <input id="p-imagen" class="form-control" placeholder="https://drive.google.com/..." required>
+              <div class="form-text">Pega el enlace publico de la imagen guardada en Google Drive.</div>
+            </div>
+            <span id="prod-msg" class="text-danger small"></span>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-success">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal detalle pedido admin -->
+  <div class="modal fade" id="modalPedidoAdmin" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Pedido</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div id="detalle-pedido-admin" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

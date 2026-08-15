@@ -34,3 +34,13 @@ INSERT INTO productos (id, categoria_id, vendedor_id, nombre, descripcion, preci
   (4, 3, 1, 'Ventilador de piso',     'Ventilador de pedestal, 3 velocidades.', 649.00, 15, ''),
   (5, 4, 1, 'Camisa casual manga larga','Camisa de algodon talla M.', 349.00, 30, ''),
   (6, 4, 1, 'Zapatos deportivos',     'Tenis deportivos talla 27, color negro.', 899.00, 12, '');
+
+-- Sincronizar secuencias: los INSERT con id explicito no avanzan la secuencia
+-- y sin esto el proximo INSERT de la app fallaria con llave duplicada.
+SELECT setval('roles_id_seq',            (SELECT MAX(id) FROM roles));
+SELECT setval('usuarios_id_seq',         (SELECT MAX(id) FROM usuarios));
+SELECT setval('categorias_id_seq',       (SELECT MAX(id) FROM categorias));
+SELECT setval('productos_id_seq',        (SELECT MAX(id) FROM productos));
+SELECT setval('pedidos_id_seq',          1, false);
+SELECT setval('direcciones_id_seq',      1, false);
+SELECT setval('detalle_pedido_id_seq',   1, false);

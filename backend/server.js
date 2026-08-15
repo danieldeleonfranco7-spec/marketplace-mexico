@@ -126,11 +126,20 @@ app.get('/api/categorias', async (_req, res) => {
 // ============================================================
 // PRODUCTOS (catalogo publico + CRUD admin)
 // ============================================================
-// GET /api/productos?q=&categoria=&min=&max=&disponible=
+// GET /api/productos?q=&categoria=&min=&max=&disponible=&todas=true(admin)
 app.get('/api/productos', async (req, res) => {
-  const { q, categoria, min, max, disponible } = req.query;
-  const condiciones = ['p.activo = TRUE'];
+  const { q, categoria, min, max, disponible, todas } = req.query;
+  const condiciones = [];
   const params = [];
+  let esAdmin = false;
+  if (todas === 'true') {
+    const header = req.headers.authorization || '';
+    const token = header.startsWith('Bearer ') ? header.slice(7) : null;
+    if (token) {
+      try { esAdmin = jwt.verify(token, JWT_SECRET).rol === 1; } catch (_) {}
+    }
+  }
+  if (!esAdmin) condiciones.push('p.activo = TRUE'); // el publico solo ve activos
 
   if (q) { params.push(`%${q}%`); condiciones.push(`p.nombre ILIKE $${params.length}`); }
   if (categoria) { params.push(categoria); condiciones.push(`p.categoria_id = $${params.length}`); }
@@ -139,13 +148,14 @@ app.get('/api/productos', async (req, res) => {
   if (disponible === 'true') { condiciones.push('p.stock > 0'); }
 
   try {
+    const where = condiciones.length > 0 ? 'WHERE ' + condiciones.join(' AND ') : '';
     const sql = `
       SELECT p.id, p.nombre, p.descripcion, p.precio_mxn, p.stock, p.imagen_url, p.registrado_en,
              c.nombre_cat, v.nombre_completo AS vendedor
       FROM productos p
       JOIN categorias c ON c.id = p.categoria_id
       JOIN usuarios v ON v.id = p.vendedor_id
-      WHERE ${condiciones.join(' AND ')}
+      ${where}
       ORDER BY p.registrado_en DESC`;
     const q = await pool.query(sql, params); // consulta parametrizada: no hay SQL injection
     res.json(q.rows);
