@@ -204,6 +204,11 @@ app.post('/api/productos', auth, soloAdmin, async (req, res) => {
 // CRUD admin: modificar
 app.put('/api/productos/:id', auth, soloAdmin, async (req, res) => {
   const { categoria_id, nombre, descripcion, precio_mxn, stock, imagen_url } = req.body || {};
+  // Mismas validaciones que el POST: nunca confiar en el frontend
+  if (!categoria_id || !nombre || !descripcion || !precio_mxn || !imagen_url)
+    return res.status(400).json({ error: 'Faltan campos obligatorios' });
+  if (precio_mxn <= 0) return res.status(400).json({ error: 'Precio invalido' });
+  if (stock < 0) return res.status(400).json({ error: 'Stock invalido' });
   try {
     const q = await pool.query(
       `UPDATE productos SET categoria_id=$1, nombre=$2, descripcion=$3, precio_mxn=$4, stock=$5, imagen_url=$6
