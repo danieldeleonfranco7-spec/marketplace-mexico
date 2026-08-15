@@ -26,14 +26,20 @@ INSERT INTO categorias (id, nombre_cat, descripcion) VALUES
   (5, 'Deportes',        'Articulos deportivos'),
   (6, 'Otros',           'Productos variados');
 
--- Productos de prueba (imagen_url se completa en la Fase de Google Drive)
+-- Productos de prueba (imagen_url: enlace directo de Google Drive)
 INSERT INTO productos (id, categoria_id, vendedor_id, nombre, descripcion, precio_mxn, stock, imagen_url) VALUES
-  (1, 2, 1, 'Laptop Lenovo ThinkPad', 'Laptop empresarial i5, 16GB RAM, SSD 512GB.', 14999.00, 10, ''),
-  (2, 2, 1, 'Mouse Logitech M185',    'Mouse inalambrico compacto, 2.4GHz.', 399.00, 50, ''),
-  (3, 3, 1, 'Licuadora Oster',        'Licuadora 1.5L con vaso de vidrio.', 899.00, 20, ''),
-  (4, 3, 1, 'Ventilador de piso',     'Ventilador de pedestal, 3 velocidades.', 649.00, 15, ''),
-  (5, 4, 1, 'Camisa casual manga larga','Camisa de algodon talla M.', 349.00, 30, ''),
-  (6, 4, 1, 'Zapatos deportivos',     'Tenis deportivos talla 27, color negro.', 899.00, 12, '');
+  (1, 2, 1, 'Laptop Lenovo ThinkPad', 'Laptop empresarial i5, 16GB RAM, SSD 512GB.', 14999.00, 10,
+   'https://drive.google.com/uc?export=view&id=19ANKYPJXVWIvMukwUCZSpoOXPqGP5Y98'),
+  (2, 2, 1, 'Mouse Logitech M185',    'Mouse inalambrico compacto, 2.4GHz.', 399.00, 50,
+   'https://drive.google.com/uc?export=view&id=1pMkOJgvMCbFOKMKxdaavktBvmCnlCyFb'),
+  (3, 3, 1, 'Licuadora Oster',        'Licuadora 1.5L con vaso de vidrio.', 899.00, 20,
+   'https://drive.google.com/uc?export=view&id=1JNDLIAKzbCQ8w3sIoiIvir7KLK0nbRGw'),
+  (4, 3, 1, 'Ventilador de piso',     'Ventilador de pedestal, 3 velocidades.', 649.00, 15,
+   'https://drive.google.com/uc?export=view&id=19ANKYPJXVWIvMukwUCZSpoOXPqGP5Y98'),
+  (5, 4, 1, 'Camisa casual manga larga','Camisa de algodon talla M.', 349.00, 30,
+   'https://drive.google.com/uc?export=view&id=1pMkOJgvMCbFOKMKxdaavktBvmCnlCyFb'),
+  (6, 4, 1, 'Zapatos deportivos',     'Tenis deportivos talla 27, color negro.', 899.00, 12,
+   'https://drive.google.com/uc?export=view&id=1JNDLIAKzbCQ8w3sIoiIvir7KLK0nbRGw');
 
 -- Sincronizar secuencias: los INSERT con id explicito no avanzan la secuencia
 -- y sin esto el proximo INSERT de la app fallaria con llave duplicada.
